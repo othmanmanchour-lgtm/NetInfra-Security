@@ -1,0 +1,422 @@
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname DSW1
+!
+!
+no profinet
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+vtp mode transparent
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1-100 priority 4096
+!
+!
+!
+!
+!
+!
+vlan 10
+ name IT-DEPT
+!
+vlan 20
+ name RH-DEPT
+!
+vlan 30
+ name FINANCE-DEPT
+!
+vlan 40
+ name COMMERCIAL-DEPT
+!
+vlan 50
+ name DMZ-SRV
+!
+vlan 60
+ name PRINTERS
+!
+vlan 70
+ name VOICE-VOIP
+!
+vlan 80
+ name WIFI-STAFF
+!
+vlan 85
+ name WIFI-GUEST
+!
+vlan 99
+ name MANAGEMANT
+!
+vlan 100
+ name LAB
+!
+interface Port-channel1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel11
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel12
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description link_to_FW-EDGE-INSIDE
+ no switchport
+ ip address 10.10.254.3 255.255.255.240
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/2
+ description etherchannel_to_DWS2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode on
+!
+interface FastEthernet0/3
+ description etherchannel_to_DWS2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode on
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+ description link_to R-LAB-DEV
+ no switchport
+ ip address 10.10.253.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+ description LINK_TO _FW-DC-OUTSIDE
+ no switchport
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+ description trunk_to_access_switches
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ shutdown
+!
+interface FastEthernet0/17
+ description trunk_to_access_switches
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ shutdown
+!
+interface FastEthernet0/18
+ description LINK_TO_WLC-3504
+ switchport access vlan 99
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree portfast trunk
+!
+interface FastEthernet0/19
+ description trunk_to_access_switches
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree portfast trunk
+ channel-group 12 mode on
+!
+interface FastEthernet0/20
+ description trunk_to_access_switches
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 11 mode on
+!
+interface FastEthernet0/21
+ description trunk_to_access_switches
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ shutdown
+!
+interface FastEthernet0/22
+ description trunk_to_access_switches
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 11 mode on
+!
+interface FastEthernet0/23
+ description trunk_to_access_switches
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,60,70,80,85,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 12 mode on
+!
+interface FastEthernet0/24
+ description link_to_ADMIN_PC
+ switchport access vlan 99
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan none
+ switchport trunk encapsulation dot1q
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description Gateway-IT
+ mac-address 0004.9a7a.c201
+ ip address 10.10.10.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ ip access-group acl-deprt-in in
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+!
+interface Vlan20
+ description Gateway-RH
+ mac-address 0004.9a7a.c202
+ ip address 10.10.20.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ ip access-group acl-deprt-in in
+ standby 20 ip 10.10.20.1
+ standby 20 priority 110
+ standby 20 preempt
+!
+interface Vlan30
+ description gateway-FINANCE
+ mac-address 0004.9a7a.c203
+ ip address 10.10.30.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ ip access-group acl-deprt-in in
+ standby 30 ip 10.10.30.1
+ standby 30 priority 110
+ standby 30 preempt
+!
+interface Vlan40
+ description gateway-COMMERCIAL
+ mac-address 0004.9a7a.c204
+ ip address 10.10.40.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ ip access-group acl-deprt-in in
+ standby 40 ip 10.10.40.1
+ standby 40 priority 110
+ standby 40 preempt
+!
+interface Vlan60
+ description gateway-PRINTERS
+ mac-address 0004.9a7a.c205
+ ip address 10.10.60.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ standby 60 ip 10.10.60.1
+ standby 60 priority 110
+ standby 60 preempt
+!
+interface Vlan70
+ description gateway-VOIP
+ mac-address 0004.9a7a.c206
+ ip address 10.10.70.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ standby 70 ip 10.10.70.1
+ standby 70 priority 110
+ standby 70 preempt
+!
+interface Vlan80
+ description gateway-WIFI-CLIENTS
+ mac-address 0004.9a7a.c207
+ ip address 10.10.80.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ ip access-group ACL-STAFF-IN in
+ standby 80 ip 10.10.80.1
+ standby 80 priority 110
+ standby 80 preempt
+!
+interface Vlan85
+ mac-address 0004.9a7a.c208
+ ip address 10.10.85.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ ip access-group ACL-GUEST in
+ standby 85 ip 10.10.85.1
+ standby 85 priority 110
+ standby 85 preempt
+!
+interface Vlan99
+ description gateway-MANAGEMENT-WLC-AP
+ mac-address 0004.9a7a.c209
+ ip address 10.10.99.2 255.255.255.0
+ ip helper-address 10.10.50.10
+ ip access-group ACL-MGMT-IN out
+ standby 99 ip 10.10.99.1
+ standby 99 priority 110
+ standby 99 preempt
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ redistribute rip subnets 
+ passive-interface default
+ no passive-interface FastEthernet0/1
+ no passive-interface FastEthernet0/12
+ no passive-interface Vlan10
+ no passive-interface Vlan20
+ no passive-interface Vlan30
+ no passive-interface Vlan40
+ no passive-interface Vlan60
+ no passive-interface Vlan70
+ no passive-interface Vlan80
+ no passive-interface Vlan85
+ no passive-interface Vlan99
+ network 10.10.0.0 0.0.255.255 area 0
+ network 172.16.10.0 0.0.0.7 area 0
+ network 172.16.20.0 0.0.0.7 area 0
+ network 10.10.254.0 0.0.0.3 area 0
+ network 10.10.254.0 0.0.0.15 area 0
+ network 10.10.10.0 0.0.0.255 area 0
+ network 10.10.20.0 0.0.0.255 area 0
+ network 10.10.30.0 0.0.0.255 area 0
+ network 10.10.40.0 0.0.0.255 area 0
+ network 10.10.60.0 0.0.0.255 area 0
+ network 10.10.70.0 0.0.0.255 area 0
+ network 10.10.80.0 0.0.0.255 area 0
+ network 10.10.99.0 0.0.0.255 area 0
+ network 10.10.50.0 0.0.0.15 area 0
+ network 10.10.50.0 0.0.0.255 area 0
+ network 10.10.253.0 0.0.0.3 area 0
+ network 10.10.85.0 0.0.0.255 area 0
+ default-information originate
+!
+router rip
+ version 2
+ redistribute ospf 1 metric 2 
+ network 10.0.0.0
+ no auto-summary
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended ACL-GUEST
+ permit udp 10.10.85.0 0.0.0.255 any eq bootps
+ permit udp 10.10.85.0 0.0.0.255 any eq domain
+ deny ip 10.10.85.0 0.0.0.255 10.10.0.0 0.0.255.255
+ permit ip 10.10.85.0 0.0.0.255 any
+ip access-list extended ACL-MGMT-IN
+ permit udp any any eq bootps
+ permit ip host 10.10.99.10 10.10.99.0 0.0.0.255
+ permit icmp 10.10.0.0 0.0.255.255 10.10.99.0 0.0.0.255 echo-reply
+ deny ip any 10.10.99.0 0.0.0.255
+ permit ip any any
+ip access-list extended ACL-SERVERS-OUT
+ permit udp any host 10.10.50.10 eq bootps
+ permit udp host 10.10.50.10 any eq bootpc
+ permit udp host 10.10.99.5 host 10.10.50.40 eq 1812
+ permit udp host 10.10.99.5 host 10.10.50.40 eq 1813
+ permit udp 10.10.0.0 0.0.255.255 10.10.50.0 0.0.0.255 eq domain
+ permit tcp 10.10.0.0 0.0.255.255 10.10.50.0 0.0.0.255 eq www
+ permit tcp 10.10.0.0 0.0.255.255 10.10.50.0 0.0.0.255 eq 443
+ permit icmp 10.10.0.0 0.0.255.255 10.10.50.0 0.0.0.255
+ deny ip any 10.10.50.0 0.0.0.255
+ip access-list extended ACL-STAFF-IN
+ permit udp any any eq bootps
+ permit ip 10.10.80.0 0.0.0.255 10.10.50.0 0.0.0.255
+ deny ip 10.10.80.0 0.0.0.255 10.10.0.0 0.0.255.255
+ permit ip 10.10.80.0 0.0.0.255 any
+ip access-list extended ACL-LAB-IN
+ permit udp any any eq bootps
+ permit udp 10.10.100.0 0.0.0.255 10.10.50.0 0.0.0.255 eq domain
+ deny ip 10.10.100.0 0.0.0.255 10.10.0.0 0.0.255.255
+ permit ip 10.10.100.0 0.0.0.255 any
+ip access-list extended acl-deprt-in
+ permit udp any any eq bootps
+ permit ip 10.10.0.0 0.0.255.255 10.10.50.0 0.0.0.255
+ permit ip 10.10.0.0 0.0.255.255 10.10.60.0 0.0.0.255
+ permit ip 10.10.0.0 0.0.255.255 10.10.70.0 0.0.0.255
+ deny ip 10.10.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+ permit ip 10.10.0.0 0.0.255.255 any
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
