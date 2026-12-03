@@ -3,9 +3,6 @@
 Réalisé par : Othman Manshour
 
 
-<img width="1225" height="662" alt="cover" src="https://github.com/user-attachments/assets/d174cb63-13ae-4da8-bae4-b2f48ac50eae" />
-
-
 ## Architecture & Technologies
 - **Segmentation & Haute Disponibilité :** Multi-VLAN (IEEE 802.1Q), Routage Inter-VLAN (SVI), EtherChannel, STP, HSRP (`DSW1` / `DSW2`).
 - **Routage Dynamique :** OSPF multi-zones & RIPv2.
