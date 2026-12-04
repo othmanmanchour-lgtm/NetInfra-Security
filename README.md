@@ -1,6 +1,6 @@
 
 # Conception et Sécurisation d’une Infrastructure Réseau Multi-Sites Haute Disponibilité
-Réalisé par : Othman Manshour
+Réalisé par : Othman Manchour
 
 
 ## Architecture & Technologies
